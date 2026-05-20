@@ -1,0 +1,5 @@
+@use 'mixins/stack';
+
+.stack {
+  @include stack.flow();
+}

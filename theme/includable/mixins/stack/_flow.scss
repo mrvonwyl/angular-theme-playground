@@ -1,0 +1,24 @@
+// Flow — vertical rhythm container.
+//
+// Apply on any selector — typically `:host` for components that *are*
+// a flow, or a local class for internal use:
+//
+//   @use 'includable/mixins/flow' as *;
+//   :host { @include flow; }
+//
+// Each child contributes on BOTH sides via `--flow-space-before` and
+// `--flow-space-after`. Flex doesn't margin-collapse, so the visible
+// gap between two children is `previous.after + next.before`.
+// First/last children get no edge margin against the container.
+
+@mixin flow {
+  display: flex;
+  flex-direction: column;
+
+  > * + * {
+    margin-block-start: var(--flow-space-before, var(--space-default-before));
+  }
+  > *:not(:last-child) {
+    margin-block-end: var(--flow-space-after, var(--space-default-after));
+  }
+}

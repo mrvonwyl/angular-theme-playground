@@ -1,0 +1,42 @@
+// Global token sheet — `:root` variables for semantic spacing and
+// native-tag rhythm wiring. Include exactly once from the app entry
+// stylesheet:
+//
+//   @use 'app/base';
+//
+// All data is pulled from `stack/_config.scss`. This file is the only
+// place that emits global CSS; mixins must not be `@use`d from here.
+
+@use 'sass:map';
+@use '../config';
+
+// Emits `--space-{name}-before` / `--space-{name}-after` for each
+// entry of $map by multiplying its (before, after) tuple by $base-spacing
+// at Sass compile time.
+@mixin -emit-semantic($map) {
+  @each $name, $steps in $map {
+    --space-#{$name}-before: #{config.$base-spacing * nth($steps, 1)};
+    --space-#{$name}-after: #{config.$base-spacing * nth($steps, 2)};
+  }
+}
+
+@mixin -apply-rhythm($name) {
+  --flow-space-before: var(--space-#{$name}-before);
+  --flow-space-after: var(--space-#{$name}-after);
+}
+
+:root {
+  @include -emit-semantic(config.$semantic-default);
+}
+
+// Native-tag rhythm — generated from `$native-tags`.
+@each $tag, $name in config.$native-tags {
+  @if not map.has-key(config.$semantic-default, $name) {
+    @error "Native tag '#{$tag}' references unknown semantic name "
+         + "'#{$name}'. Add '#{$name}' to `$semantic-default` in "
+         + "stack/_config.scss, or point the tag at an existing one.";
+  }
+  #{$tag} {
+    @include -apply-rhythm($name);
+  }
+}

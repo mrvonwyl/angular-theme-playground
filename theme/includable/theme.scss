@@ -1,0 +1,5 @@
+// this is the sole entry point for an app.
+// It is under includable since the angular styleprocessor adds this directory.
+// the apps style.scss includes this file and nothing else.
+
+@use '../app/base';

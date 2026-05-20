@@ -1,0 +1,16 @@
+// Barrel for stack mixins. Consumers get a single import with a
+// required namespace:
+//
+//   @use 'mixins/stack' as stack;
+//   :host {
+//     @include stack.flowable(card);
+//     @include stack.flow;
+//   }
+//   .meta { @include stack.density-tight; }
+//
+// `as *` is intentionally not supported — call sites should always
+// read as `stack.<mixin>` so the origin of each mixin is obvious.
+
+@forward 'stack/flow';
+@forward 'stack/flowable';
+@forward 'stack/density';

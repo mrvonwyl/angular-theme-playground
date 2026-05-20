@@ -1,0 +1,55 @@
+// Density — re-maps semantic spacing tokens within a subtree.
+//
+// CSS custom properties inherit, so applying one of these mixins on
+// any element cascades the new values to all descendants. A nested
+// subtree opts out by including a different density mixin (commonly
+// `density-default`).
+//
+//   @use 'includable/mixins/density' as *;
+//   :host { @include density-tight; }
+//
+// Each density is defined in `stack/_config.scss` as a map keyed by
+// the same semantic names as `$semantic-default`. Coverage is
+// enforced at compile time: add a semantic token and every density
+// must provide a tuple for it, or Sass errors out.
+
+@use 'sass:map';
+@use 'sass:list';
+@use '../../../config';
+
+@mixin -check-coverage($name, $map) {
+  @each $key in map.keys(config.$semantic-default) {
+    $value: map.get($map, $key);
+    @if $value == null {
+      @error "Density '#{$name}' is missing semantic token '#{$key}'. "
+           + "Add it to `$densities.#{$name}` in stack/_config.scss.";
+    }
+    @if list.length($value) != 2 {
+      @error "Density '#{$name}.#{$key}' must be a (before, after) "
+           + "tuple. Got: #{$value}.";
+    }
+  }
+}
+
+@mixin density($name) {
+  $map: map.get(config.$densities, $name);
+  @if $map == null {
+    @error "Unknown density '#{$name}'. Available: "
+         + "#{map.keys(config.$densities)}.";
+  }
+  @include -check-coverage($name, $map);
+  @each $key, $steps in $map {
+    --space-#{$key}-before: #{config.$base-spacing * list.nth($steps, 1)};
+    --space-#{$key}-after: #{config.$base-spacing * list.nth($steps, 2)};
+  }
+}
+
+@mixin density-default {
+  @include density(default);
+}
+@mixin density-tight {
+  @include density(tight);
+}
+@mixin density-loose {
+  @include density(loose);
+}

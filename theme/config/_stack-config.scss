@@ -1,0 +1,132 @@
+// Data for the stack/flow spacing system.
+//
+// Pure Sass — no CSS is emitted from this file. Both `app/_base.scss`
+// and the mixins in `includable/mixins/` consume from here. Mixins
+// must NOT reach into `_base.scss`; this file is the single source
+// of truth for shared data.
+
+$base-spacing: 8px;
+
+// Canonical semantic tokens.
+//   key   = semantic name
+//   value = (before, after) multipliers of `$base-spacing`
+//
+// Multipliers may be fractional (e.g. 0.5). They're multiplied by
+// `$base-spacing` at Sass compile time and emitted as fixed px values into
+// the `--space-{name}-before` / `--space-{name}-after` CSS variables.
+//
+// Add a key here and every density in `$densities` MUST provide a
+// matching (before, after) tuple (enforced at compile time).
+$semantic-default: (
+  default: (
+    1,
+    0,
+  ),
+  h1: (
+    4,
+    2,
+  ),
+  h2: (
+    3,
+    1,
+  ),
+  h3: (
+    2,
+    1,
+  ),
+  h4: (
+    1,
+    1,
+  ),
+  p: (
+    1,
+    0,
+  ),
+  card: (
+    1,
+    0,
+  ),
+);
+
+// Density variations of the semantic map. Consumed by the density
+// mixin in `includable/mixins/_density.scss`.
+$densities: (
+  default: $semantic-default,
+
+  tight: (
+    default: (
+      0.5,
+      0,
+    ),
+    h1: (
+      2,
+      1,
+    ),
+    h2: (
+      1.5,
+      0.5,
+    ),
+    h3: (
+      1,
+      0.5,
+    ),
+    h4: (
+      0.5,
+      0.5,
+    ),
+    p: (
+      0.5,
+      0,
+    ),
+    card: (
+      0.5,
+      0,
+    ),
+  ),
+
+  loose: (
+    default: (
+      2,
+      1,
+    ),
+    h1: (
+      8,
+      4,
+    ),
+    h2: (
+      5,
+      2,
+    ),
+    h3: (
+      4,
+      2,
+    ),
+    h4: (
+      3,
+      2,
+    ),
+    p: (
+      2,
+      1,
+    ),
+    card: (
+      3,
+      2,
+    ),
+  ),
+);
+
+// Native HTML tags that participate in flow rhythm.
+//   key   = CSS selector
+//   value = semantic name from `$semantic-default`
+//
+// Reference an unknown semantic name and the build errors out at
+// `app/_base.scss` when it emits the native-tag rules.
+$native-tags: (
+  h1: h1,
+  h2: h2,
+  h3: h3,
+  h4: h4,
+  p: p,
+  form: p,
+);

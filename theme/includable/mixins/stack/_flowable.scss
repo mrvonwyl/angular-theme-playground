@@ -1,0 +1,23 @@
+// Flowable — component contract for participating in an ancestor
+// flow's vertical rhythm.
+//
+// Forces block display (Angular hosts are inline by default) and
+// declares `--flow-space-before` / `--flow-space-after` from a
+// semantic name registered in `stack/_config.scss`. Validates the
+// name at compile time.
+//
+//   @use 'includable/mixins/flowable' as *;
+//   :host { @include flowable(card); }
+
+@use 'sass:map';
+@use '../../../config';
+
+@mixin flowable($name) {
+  @if not map.has-key(config.$semantic-default, $name) {
+    @error "Unknown semantic name '#{$name}'. Available: "
+         + "#{map.keys(config.$semantic-default)}.";
+  }
+  display: block;
+  --flow-space-before: var(--space-#{$name}-before);
+  --flow-space-after: var(--space-#{$name}-after);
+}

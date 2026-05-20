@@ -1,0 +1,30 @@
+// This file contains resets, base styles, global tokens, and other things that must be emitted only once.
+// 3rd-party resets and base styles (e.g. normalize.css) should be imported here as well.
+// Feature-specific defaults and styles are spread into their own files.
+
+@use 'stack-defaults';
+@use 'typography-defaults';
+
+body,
+html {
+  padding: 0;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
